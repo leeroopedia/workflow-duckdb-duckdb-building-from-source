@@ -1,0 +1,59 @@
+# DuckDB Build Configuration
+# ===========================
+# Default configuration for building DuckDB from source.
+# Override values via CLI flags or environment variables.
+
+# Build settings
+build:
+  type: "Release"                    # Release, Debug, RelWithDebInfo, RelAssert
+  generator: "Ninja"                 # Ninja (recommended) or "Unix Makefiles"
+  parallel_jobs: 0                   # 0 = auto-detect (nproc), or specify a number
+  unity_build: true                  # Combine source files for faster compilation
+  treat_warnings_as_errors: false
+
+# Source settings
+source:
+  git_url: "https://github.com/duckdb/duckdb.git"
+  git_ref: "main"                    # Branch, tag, or commit hash
+  clone_dir: "./duckdb-source"
+
+# Extension settings
+extensions:
+  # Extensions built by default in every DuckDB build
+  default:
+    - "core_functions"
+    - "parquet"
+  # Additional extensions to include (empty by default)
+  extra: []
+  # Extensions to skip
+  skip: []
+  # Enable jemalloc on Linux x86_64 (recommended)
+  jemalloc: true
+
+# Environment settings
+environment:
+  use_ccache: true
+  use_ninja: true
+  install_dependencies: true         # Auto-install system packages if missing
+
+# Compiler settings
+compiler:
+  cc: ""                             # Leave empty to auto-detect (gcc, clang)
+  cxx: ""                            # Leave empty to auto-detect (g++, clang++)
+  cxx_standard: "11"
+
+# CMake variables (passed directly to cmake via -D flags)
+cmake_variables: {}
+  # Example:
+  # BUILD_BENCHMARKS: "TRUE"
+  # ENABLE_SANITIZER: "TRUE"
+
+# Test settings
+test:
+  run_after_build: true              # Run fast unit tests after build
+  test_suite: "fast"                 # "fast" (make unit, ~1 min) or "all" (make allunit, ~1 hour)
+
+# Output settings
+output:
+  build_dir: "./build"               # Relative to source directory
+  install_prefix: ""                 # Leave empty to skip install step

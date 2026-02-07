@@ -1,0 +1,18 @@
+# DuckDB Debug Build Configuration
+# =================================
+# Overrides for debug builds with sanitizers enabled.
+
+build:
+  type: "Debug"
+  unity_build: false                 # Disable unity for better error messages
+
+compiler:
+  cxx_standard: "11"
+
+cmake_variables:
+  ENABLE_SANITIZER: "TRUE"
+  ENABLE_UBSAN: "1"
+
+test:
+  run_after_build: true
+  test_suite: "fast"
